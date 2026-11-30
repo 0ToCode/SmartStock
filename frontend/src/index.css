@@ -1,0 +1,48 @@
+/* Global theme variables and base styles for SmartStock */
+:root {
+  --sk-bg: #f5f7fb;
+  --sk-surface: #ffffff;
+  --sk-navy: #0f1b33;
+  --sk-primary: #0d6efd;
+  --sk-primary-soft: #e8f0fe;
+  --sk-border: #e6eaf2;
+  --sk-text: #1e293b;
+  --sk-muted: #64748b;
+  --sk-radius: 14px;
+  --sk-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 12px rgba(16, 24, 40, 0.05);
+  --sk-sidebar-width: 264px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--sk-bg);
+  color: var(--sk-text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.text-break {
+  word-break: break-word;
+}
+
+.min-w-0 {
+  min-width: 0;
+}
