@@ -1,7 +1,8 @@
 
 // Shared constants and helper functions used across SmartStock
 
-export const API_BASE_URL = 'http://localhost:8081';
+export const API_BASE_URL =
+    import.meta.env.VITE_API_BASE_URL || 'http://localhost:8081';
 
 export const LOW_STOCK_THRESHOLD = 5;
 
