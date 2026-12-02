@@ -1,8 +1,12 @@
 # SmartStock – Inventory & Order Management System
 
-SmartStock is a full-stack inventory and order management application built to help businesses manage products, customers, orders, and stock efficiently.
+A full-stack inventory and order management application built using **Java, Spring Boot, React, and SQL**. SmartStock helps businesses manage products, customers, orders, inventory, and sales through a responsive dashboard.
 
-The application provides a dashboard with business statistics, inventory insights, sales reports, and order tracking through a responsive user interface.
+## Live Demo
+
+- **Frontend:** https://smart-stock-pcltdwslh-0-to-code.vercel.app/
+- **Backend:** https://smartstock-backend-hdwn.onrender.com
+- **GitHub:** https://github.com/0ToCode/SmartStock
 
 ## Features
 
@@ -28,7 +32,7 @@ The application provides a dashboard with business statistics, inventory insight
 ### 4. Order Management
 - Create orders with multiple products.
 - Select customers and products.
-- Calculate order totals automatically.
+- Automatically calculate order totals.
 - Track order status: PLACED, SHIPPED, DELIVERED, CANCELLED.
 - View order details.
 - Delete orders.
@@ -62,9 +66,8 @@ The application provides a dashboard with business statistics, inventory insight
 - Spring Boot
 - Spring Data JPA
 - Hibernate
-- Oracle SQL
-- Maven
 - REST APIs
+- Maven
 
 **Frontend**
 - React.js
@@ -75,21 +78,64 @@ The application provides a dashboard with business statistics, inventory insight
 - Recharts
 - CSS
 
-**Development Tools**
+**Database**
+- Oracle Database – Local development
+- PostgreSQL (Neon) – Cloud deployment
+
+**Deployment and Development Tools**
+- Render – Backend hosting
+- Vercel – Frontend hosting
+- Docker
 - Eclipse IDE
 - VS Code
 - Postman
-- Docker
+- Git and GitHub
+
+## Application Architecture
+
+```text
+                 USER
+                   |
+                   v
+          React.js Frontend
+             (Vercel)
+                   |
+             REST API Calls
+                   |
+                   v
+          Spring Boot Backend
+               (Render)
+                   |
+                   v
+          Spring Data JPA
+                   |
+                   v
+             Hibernate
+                   |
+                   v
+         PostgreSQL Database
+                (Neon)
+```
 
 ## Project Structure
 
 ```text
 SmartStock/
-├── backend/
-│   └── src/
-│       └── main/
-│           ├── java/
-│           └── resources/
+│
+├── src/
+│   └── main/
+│       ├── java/com/smartstock/
+│       │   ├── config/
+│       │   ├── controller/
+│       │   ├── service/
+│       │   ├── repository/
+│       │   ├── entity/
+│       │   ├── dto/
+│       │   └── ...
+│       │
+│       └── resources/
+│           ├── application.properties
+│           └── application-neon.properties
 │
 ├── frontend/
 │   ├── src/
@@ -101,39 +147,49 @@ SmartStock/
 │   ├── package.json
 │   └── index.html
 │
+├── Dockerfile
+├── pom.xml
 └── README.md
 ```
 
 ## Installation and Setup
 
 ### Prerequisites
-
 - Java JDK
 - Maven
 - Node.js and npm
-- Oracle Database
-- Eclipse IDE or another Java IDE
+- Oracle Database (for local development)
+- Git
 
 ### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/0ToCode/SmartStock.git
-cd smartstock
+cd SmartStock
 ```
 
-### 2. Configure the Database
+### 2. Configure the Backend
 
-Create/configure your Oracle database and update the backend database configuration.
+Configure your local Oracle database connection in `application.properties`.
 
-Set your database credentials securely using environment variables.
+Set your database password using an environment variable named `DB_PASSWORD`.
 
-Do not upload passwords or sensitive database credentials to GitHub.
+For cloud deployment, configure the following environment variables:
+
+- `SPRING_PROFILES_ACTIVE`
+- `NEON_DB_URL`
+- `NEON_DB_USERNAME`
+- `NEON_DB_PASSWORD`
+
+Never commit database credentials or secrets to GitHub.
 
 ### 3. Run the Backend
 
-Open the backend project in Eclipse.
+Run the Spring Boot main application class from Eclipse or use:
 
-Configure the required database environment variable and run the Spring Boot main application class.
+```bash
+mvn spring-boot:run
+```
 
 Backend URL:
 
@@ -143,7 +199,7 @@ http://localhost:8081
 
 ### 4. Run the Frontend
 
-Open a terminal:
+Open a new terminal:
 
 ```bash
 cd frontend
@@ -166,28 +222,35 @@ http://localhost:5173
 | Orders | `/api/orders` |
 | Inventory | `/api/inventory` |
 
-## Application Highlights
+## Key Technical Highlights
 
-- Full-stack application with React and Spring Boot.
-- REST API integration.
-- Oracle database integration.
-- Transactional order processing.
-- Automatic inventory updates.
-- Interactive charts and reports.
-- Responsive user interface.
-- Reusable React components and custom hooks.
+- Developed RESTful APIs using Spring Boot.
+- Implemented database operations using Spring Data JPA and Hibernate.
+- Integrated React frontend with Spring Boot backend.
+- Implemented transactional order processing.
+- Automated stock deduction and restoration during order operations.
+- Created dashboard statistics and interactive reports.
+- Configured CORS for frontend-backend communication.
+- Deployed the frontend and backend using Vercel and Render.
+- Integrated Neon PostgreSQL for cloud database hosting.
 
 ## Future Enhancements
 
 - User authentication and authorization.
 - Role-based access control.
-- Cloud deployment.
 - Automated email notifications.
-- Advanced analytics.
+- Advanced analytics and business insights.
 
 ## Author
 
 **Mrityunjay Patel**
 
-Java Full Stack Developer | Java | Spring Boot | React | Oracle SQL
+Aspiring Java Full Stack Developer
 
+Java | Spring Boot | React | Oracle SQL | PostgreSQL
+
+[GitHub](https://github.com/0ToCode)
+
+---
+
+If you find this project useful, consider giving the repository a star!
