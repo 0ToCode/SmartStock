@@ -1,8 +1,12 @@
 
 // Shared constants and helper functions used across SmartStock
 
+// Backend API URL configuration
 export const API_BASE_URL =
-    import.meta.env.VITE_API_BASE_URL || 'http://localhost:8081';
+    import.meta.env.VITE_API_BASE_URL ||
+    (import.meta.env.PROD
+        ? 'https://smartstock-backend-hdwn.onrender.com'
+        : 'http://localhost:8081');
 
 export const LOW_STOCK_THRESHOLD = 5;
 
